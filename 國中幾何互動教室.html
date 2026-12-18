@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幾何偵探社：國中幾何互動教室</title>
+<style>
+:root{--ink:#1b2a49;--red:#d6453d;--teal:#1f8a8a;--hl:#f6d860;--grid:#d3dfe5;--page:#fbfdfe}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#eef3f5 linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+main{max-width:780px;margin:0 auto;padding:24px 16px 60px}
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;margin:0}
+header{padding:28px 0 8px}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:.06em}
+header p{margin:6px 0 14px;max-width:34em}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a,button{font:inherit;font-size:15px;color:var(--ink);background:var(--page);border:1.5px solid var(--ink);border-radius:3px;padding:3px 12px;text-decoration:none;cursor:pointer}
+nav a:hover,button:hover{background:var(--hl)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+section{background:var(--page);border:1.5px solid var(--ink);border-left:6px double var(--red);margin-top:28px;padding:20px 20px 22px 26px;box-shadow:4px 4px 0 var(--ink)}
+h2{font-size:26px;margin-bottom:6px}
+p{margin:.5em 0}
+.rule{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 4px;font-weight:700}
+figure{margin:14px 0 8px;border:1.5px dashed var(--ink);background:#fff}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.read{font-weight:700;font-size:18px;margin:6px 0;min-height:2.8em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px}
+input[type=range]{accent-color:var(--teal);vertical-align:middle;width:150px}
+.think{border-top:1.5px solid var(--ink);margin-top:12px;padding-top:8px;font-size:15.5px}
+.h{cursor:grab}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.q{margin:12px 0}.q div{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.q small{display:block;font-size:15px;min-height:1.6em}
+.ok{background:#bfe8d6!important}.no{background:#f5c6c2!important}
+@media(max-width:520px){section{padding:16px 14px 18px 18px}input[type=range]{width:120px}}
+.badge{position:fixed;top:10px;right:10px;z-index:9;background:var(--hl);border:2px solid var(--ink);padding:2px 12px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.think::before{content:"🕵️ 偵探任務：";font-weight:700}
+section:nth-of-type(even){border-left-color:var(--teal)}
+h1::before{content:"🔍 "}
+input[type=checkbox]{accent-color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+<div class="badge" id="st" aria-live="polite">⭐ 0　幾何見習生</div>
+<header>
+<h1>幾何偵探社</h1>
+<p>歡迎加入！你是新來的幾何偵探，每個案件都有祕密等你破解。拖一拖、拉一拉、玩一玩，集滿 ⭐ 就能升級成幾何大師。</p>
+<nav><a href="#u1">三角形內角和</a><a href="#u2">畢氏定理</a><a href="#u3">圓周角</a><a href="#u4">平行線截角</a><a href="#u5">三角形面積</a><a href="#u6">對稱畫板</a><a href="#u7">角度遊戲</a><a href="#u8">闖關測驗</a></nav>
+</header>
+
+<section id="u1">
+<h2>🔺 案件一：三角形內角和</h2>
+<p>任意三角形的三個內角加起來都是 <span class="rule">180°</span>。拖曳三個圓點，改變三角形的形狀，看看總和會不會變。</p>
+<figure><svg id="s1" viewBox="0 0 400 260" role="img" aria-label="可拖曳頂點的三角形"></svg></figure>
+<div class="read" id="o1"></div>
+<p class="think">把三角形的角撕下來拼在一起，會形成一條直線。這和「平行線內錯角相等」有什麼關係？（第四單元會給你線索）</p>
+</section>
+
+<section id="u2">
+<h2>📐 案件二：畢氏定理</h2>
+<p>直角三角形兩股長為 a、b，斜邊為 c，則 <span class="rule">a² + b² = c²</span>。三個正方形的面積就是邊長的平方：兩個小正方形的面積和，剛好等於最大正方形。</p>
+<div class="ctl"><label>股 a：<input type="range" id="a2" min="1" max="8" value="3"> <b id="va"></b></label><label>股 b：<input type="range" id="b2" min="1" max="8" value="4"> <b id="vb"></b></label></div>
+<figure><svg id="s2" viewBox="0 0 380 370" role="img" aria-label="直角三角形與三個正方形"></svg></figure>
+<div class="read" id="o2"></div>
+<p class="think">試試 a=6、b=8，c 會是多少？再試 a=1、b=1，c 還會是整數嗎？</p>
+</section>
+
+<section id="u3">
+<h2>⭕ 案件三：圓周角與圓心角</h2>
+<p>同一段弧 AB 所對的圓心角，是圓周角的 <span class="rule">2 倍</span>。拖曳點 P 沿著圓周移動，圓周角會不會改變？再拉動滑桿改變弧 AB 的大小。</p>
+<div class="ctl"><label>圓心角 ∠AOB：<input type="range" id="w3" min="40" max="160" value="120"> <b id="vw"></b></label></div>
+<figure><svg id="s3" viewBox="0 0 400 260" role="img" aria-label="圓、圓心角與圓周角"></svg></figure>
+<div class="read" id="o3"></div>
+<p class="think">當圓心角變成 180°（AB 是直徑），圓周角是幾度？這就是「半圓的圓周角是直角」。</p>
+</section>
+
+<section id="u4">
+<h2>🛤️ 案件四：平行線截角</h2>
+<p>兩條平行線被一條直線截過，會產生三組特別的角。選擇一種，再拉動滑桿改變截線的傾斜度，觀察兩個角的關係。</p>
+<div class="ctl"><span><button data-m="0" aria-pressed="true">同位角</button> <button data-m="1" aria-pressed="false">內錯角</button> <button data-m="2" aria-pressed="false">同側內角</button></span><label>傾斜角：<input type="range" id="t4" min="30" max="150" value="65"></label></div>
+<figure><svg id="s4" viewBox="0 0 400 260" role="img" aria-label="兩平行線與截線"></svg></figure>
+<div class="read" id="o4"></div>
+<p class="think">同位角相等、內錯角相等、同側內角互補，這三個性質其實可以互相推出來，你能說明嗎？</p>
+</section>
+
+<section id="u5">
+<h2>🔶 案件五：三角形面積</h2>
+<p>三角形面積 = <span class="rule">底 × 高 ÷ 2</span>。拖曳頂點 C 沿著紅色虛線左右移動，三角形會變得又歪又尖，面積卻……？</p>
+<div class="ctl"><label>底長：<input type="range" id="b5" min="4" max="10" value="8"> <b id="vb5"></b></label></div>
+<figure><svg id="s5" viewBox="0 0 400 240" role="img" aria-label="頂點可沿平行線移動的三角形"></svg></figure>
+<div class="read" id="o5"></div>
+<p class="think">C 一直在與底邊平行的直線上，所以高永遠一樣。用這個想法，你能解釋面積為什麼不變嗎？</p>
+</section>
+
+<section id="u6">
+<h2>🌸 案件六：對稱萬花筒</h2>
+<p>在圓盤上用手指或滑鼠畫畫，圖案會依「旋轉對稱」重複出現；打開鏡射，還會同時出現「線對稱」。畫一朵屬於你的花吧！</p>
+<div class="ctl"><label>旋轉份數：<input type="range" id="n6" min="1" max="12" value="6"> <b id="vn"></b></label><label><input type="checkbox" id="m6" checked> 鏡射</label><button id="c6">換顏色</button><button id="x6">清除</button></div>
+<figure><svg id="s6" viewBox="0 0 300 300" style="max-width:420px;margin:auto" role="img" aria-label="對稱畫板"></svg></figure>
+<div class="read" id="o6"></div>
+<p class="think">份數設 4 再打開鏡射，圖形有幾條對稱軸？份數是奇數和偶數時，對稱軸的位置一樣嗎？</p>
+</section>
+
+<section id="u7">
+<h2>🎯 案件七：角度猜猜看</h2>
+<p>偵探要有好眼力！看圖估計角度，用滑桿猜猜它是幾度。誤差 3° 以內得 2 ⭐，8° 以內得 1 ⭐。</p>
+<figure><svg id="s7" viewBox="0 0 400 300" role="img" aria-label="待估計的角"></svg></figure>
+<div class="ctl"><label>我猜：<input type="range" id="g7" min="1" max="179" value="90"> <b id="vg"></b></label><button id="ok7">確定</button><button id="nx7">下一題</button></div>
+<div class="read" id="o7"></div>
+</section>
+
+<section id="u8">
+<h2>🏆 最終案件：闖關測驗</h2>
+<p>一次答對得 1 ⭐，選項每次都會重新洗牌。</p>
+<div id="quiz"></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const INK='#1b2a49',RED='#d6453d',TEAL='#1f8a8a',HL='#f6d860';
+function pt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function drag(svg,fn){let c=null;
+ svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(h){c=+h.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()}});
+ svg.addEventListener('pointermove',e=>{if(c===null)return;const p=pt(svg,e);fn(c,p.x,p.y)});
+ svg.addEventListener('pointerup',()=>c=null)}
+// 在點 p 處，量 q、r 兩方向夾角，回傳弧線與標籤位置
+function ang(p,q,r,rr){const a1=Math.atan2(q[1]-p[1],q[0]-p[0]),a2=Math.atan2(r[1]-p[1],r[0]-p[0]);let d=a2-a1;
+ while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const f=a=>`${p[0]+rr*Math.cos(a)} ${p[1]+rr*Math.sin(a)}`,m=a1+d/2;
+ return{path:`M${p[0]} ${p[1]}L${f(a1)}A${rr} ${rr} 0 0 ${d>0?1:0} ${f(a2)}Z`,deg:Math.abs(deg(d)),x:p[0]+(rr+17)*Math.cos(m),y:p[1]+(rr+17)*Math.sin(m)}}
+const lab=(x,y,t,c)=>`<text x="${x}" y="${y}" fill="${c}" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="middle">${t}</text>`;
+const dot=(i,p,n,c)=>`<circle class="h" data-h="${i}" cx="${p[0]}" cy="${p[1]}" r="12" fill="${c}" stroke="${INK}" stroke-width="2"/>${lab(p[0],p[1]-22,n,INK)}`;
+
+// 一、三角形
+(()=>{const svg=$('#s1');let P=[[80,210],[320,215],[210,50]];const N=['A','B','C'],C=[RED,TEAL,'#c99a00'];
+function R(){let s='',t=0;const a=[0,1,2].map(i=>ang(P[i],P[(i+1)%3],P[(i+2)%3],26));
+ s+=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#eef7f7" stroke="${INK}" stroke-width="2"/>`;
+ a.forEach((g,i)=>{t+=g.deg;s+=`<path d="${g.path}" fill="${C[i]}" fill-opacity=".35" stroke="${C[i]}" stroke-width="1.5"/>`+lab(g.x,g.y,g.deg.toFixed(1)+'°',C[i])});
+ P.forEach((p,i)=>s+=dot(i,p,N[i],C[i]));svg.innerHTML=s;
+ $('#o1').innerHTML=`∠A + ∠B + ∠C = ${a.map(g=>g.deg.toFixed(1)).join(' + ')} = ${t.toFixed(1)}°`}
+drag(svg,(i,x,y)=>{P[i]=[Math.min(385,Math.max(15,x)),Math.min(245,Math.max(25,y))];R()});R()})();
+
+// 二、畢氏
+(()=>{const svg=$('#s2'),A=$('#a2'),B=$('#b2'),s=14,cx=120,cy=240;
+function R(){const a=+A.value,b=+B.value,c=Math.hypot(a,b),as=a*s,bs=b*s;$('#va').textContent=a;$('#vb').textContent=b;
+ const C=[cx,cy],Pa=[cx,cy-as],Pb=[cx+bs,cy];
+ const sq=(pts,col,t)=>{const mx=pts.reduce((u,p)=>u+p[0],0)/4,my=pts.reduce((u,p)=>u+p[1],0)/4;
+  return `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-width="2"/>`+lab(mx,my,t,INK)};
+ let h=sq([C,Pa,[cx-as,cy-as],[cx-as,cy]],RED,`a² = ${a*a}`)+sq([C,Pb,[cx+bs,cy+bs],[cx,cy+bs]],TEAL,`b² = ${b*b}`)
+  +sq([Pa,Pb,[Pb[0]+as,Pb[1]-bs],[Pa[0]+as,Pa[1]-bs]],'#c99a00',`c² = ${a*a+b*b}`)
+  +`<polygon points="${C} ${Pa} ${Pb}" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M${cx} ${cy-12}h12v12" fill="none" stroke="${INK}" stroke-width="1.5"/>`
+  +lab(cx-10,cy-as/2,'a',RED)+lab(cx+bs/2,cy+12,'b',TEAL)+lab(cx+bs/2+12,cy-as/2-12,'c','#8a6a00');svg.innerHTML=h;
+ const ci=Number.isInteger(c);$('#o2').innerHTML=`${a}² + ${b}² = ${a*a} + ${b*b} = ${a*a+b*b} = c²，所以 c = ${ci?c:'√'+(a*a+b*b)+' ≈ '+c.toFixed(2)}${ci?'（畢氏三元數！）':''}`}
+A.oninput=B.oninput=R;R()})();
+
+// 三、圓周角
+(()=>{const svg=$('#s3'),W=$('#w3'),O=[200,130],r=100;let p=270;
+const at=d=>[O[0]+r*Math.cos(rad(d)),O[1]+r*Math.sin(rad(d))],lim=()=>{const w=+W.value;return[90+w/2+6,90-w/2+354]};
+function clamp(t){const[lo,hi]=lim();if(t<lo)t+=360;if(t>hi)t=(t-hi<lo+360-t)?hi:lo;return t}
+function R(){const w=+W.value;$('#vw').textContent=w+'°';p=clamp(p);const a=at(90+w/2),b=at(90-w/2),P=at(p);
+ const g1=ang(O,a,b,28),g2=ang(P,a,b,28),L=(u,v,c)=>`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="${c}" stroke-width="2"/>`;
+ svg.innerHTML=`<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="#eef7f7" stroke="${INK}" stroke-width="2"/>`+L(O,a,RED)+L(O,b,RED)+L(P,a,TEAL)+L(P,b,TEAL)
+ +`<path d="${g1.path}" fill="${RED}" fill-opacity=".35" stroke="${RED}"/>`+lab(g1.x,g1.y,g1.deg.toFixed(1)+'°',RED)
+ +`<path d="${g2.path}" fill="${TEAL}" fill-opacity=".35" stroke="${TEAL}"/>`+lab(g2.x,g2.y,g2.deg.toFixed(1)+'°',TEAL)
+ +`<circle cx="${O[0]}" cy="${O[1]}" r="3" fill="${INK}"/>`+lab(O[0],O[1]-12,'O',INK)+dot(0,P,'P',TEAL)+lab(a[0]-14,a[1]+10,'A',INK)+lab(b[0]+14,b[1]+10,'B',INK);
+ $('#o3').innerHTML=`圓心角 ${g1.deg.toFixed(1)}° ÷ 2 = 圓周角 ${g2.deg.toFixed(1)}°`}
+drag(svg,(i,x,y)=>{p=clamp((deg(Math.atan2(y-O[1],x-O[0]))+360)%360);R()});W.oninput=R;R()})();
+
+// 四、平行線
+(()=>{const svg=$('#s4'),T=$('#t4'),btn=[...document.querySelectorAll('[data-m]')];let m=0;
+const P=(x,y,d,r)=>[x+r*Math.cos(rad(d)),y-r*Math.sin(rad(d))];
+function sec(p,f,t,c){const a=P(p[0],p[1],f,28),b=P(p[0],p[1],t,28),l=P(p[0],p[1],(f+t)/2,46);
+ return `<path d="M${p}L${a}A28 28 0 0 0 ${b}Z" fill="${c}" fill-opacity=".4" stroke="${c}" stroke-width="1.5"/>`+lab(l[0],l[1],Math.round(t-f)+'°',c)}
+function R(){const th=+T.value,s=Math.sin(rad(th)),k=50/s,P1=[200+k*Math.cos(rad(th)),90],P2=[200-k*Math.cos(rad(th)),190],e=k+75,
+ u=P(200,140,th,e),d=P(200,140,th,-e);
+ const S=[[[0,th],[0,th]],[[180,180+th],[0,th]],[[180+th,360],[0,th]]][m];
+ svg.innerHTML=`<line x1="15" y1="90" x2="385" y2="90" stroke="${INK}" stroke-width="2"/><line x1="15" y1="190" x2="385" y2="190" stroke="${INK}" stroke-width="2"/>`
+ +`<line x1="${u[0]}" y1="${u[1]}" x2="${d[0]}" y2="${d[1]}" stroke="${INK}" stroke-width="2"/>`+lab(370,76,'L₁',INK)+lab(370,176,'L₂',INK)
+ +`<path d="M25 83l8 7-8 7M25 183l8 7-8 7" fill="none" stroke="${INK}" stroke-width="1.5" transform="translate(0,0)"/>`
+ +sec(P1,S[0][0],S[0][1],RED)+sec(P2,S[1][0],S[1][1],TEAL);
+ const x=Math.round(S[0][1]-S[0][0]),y=Math.round(S[1][1]-S[1][0]);
+ $('#o4').innerHTML=m==2?`同側內角：${x}° + ${y}° = ${x+y}°，互補`:`${['同位角','內錯角'][m]}：${x}° = ${y}°，相等`}
+btn.forEach(b=>b.onclick=()=>{m=+b.dataset.m;btn.forEach(c=>c.setAttribute('aria-pressed',c===b));R()});T.oninput=R;R()})();
+
+// 五、小測驗
+(()=>{const done={},Q=[
+ ['三角形有兩個內角分別是 50° 和 60°，第三個內角是幾度？',['60°','70°','80°','130°'],1,'180 − 50 − 60 = 70°。'],
+ ['直角三角形兩股長 5 和 12，斜邊長是多少？',['11','13','15','17'],1,'5² + 12² = 169，√169 = 13。'],
+ ['同一段弧所對的圓心角是 100°，圓周角是幾度？',['25°','50°','100°','200°'],1,'圓周角是圓心角的一半，100° ÷ 2 = 50°。'],
+ ['兩平行線被截，其中一個內錯角是 65°，另一個內錯角是幾度？',['25°','65°','115°','130°'],1,'平行線的內錯角相等，所以也是 65°。'],
+ ['正三角形每個內角是幾度？',['45°','60°','90°','120°'],1,'三個角相等，180 ÷ 3 = 60°。'],
+ ['直角三角形斜邊 10、一股 6，另一股長是多少？',['4','7','8','9'],2,'10² − 6² = 64，√64 = 8（6-8-10 是 3-4-5 的兩倍）。'],
+ ['兩平行線被截，一個同側內角是 70°，另一個是幾度？',['70°','90°','110°','290°'],2,'同側內角互補，180 − 70 = 110°。']];
+ Q.forEach(q=>{const c=q[1][q[2]];q[1].sort(()=>Math.random()-.5);q[2]=q[1].indexOf(c)});
+ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${q[0]}</b><div>${q[1].map((o,j)=>`<button data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div><small id="f${i}"></small></div>`).join('');
+ $('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,ok=j==Q[i][2];
+  b.className=ok?'ok':'no';if(!done[i]){done[i]=1;if(ok)star()}$('#f'+i).textContent=(ok?'答對了！':'再想想看。')+Q[i][3]}})();
+</script>
+<script>
+let stars=0;const RK=['幾何見習生','初級偵探','資深偵探','金牌偵探','幾何大師'];
+function star(n=1){stars+=n;$('#st').textContent='⭐ '+stars+'　'+RK[Math.min(4,Math.floor(stars/4))]}
+document.querySelectorAll('section').forEach(sc=>{let d=0;if(sc.id=='u8')return;const go=e=>{if(!d&&e.target.closest('svg,input,button')){d=1;star()}};sc.addEventListener('input',go);sc.addEventListener('pointerdown',go)});
+
+// 五、三角形面積
+(()=>{const svg=$('#s5'),B=$('#b5');let cx=260;
+function R(){const u=+B.value,x1=60,x2=x1+u*20,y=200,t=70,h=(y-t)/20;$('#vb5').textContent=u;cx=Math.min(380,Math.max(20,cx));
+ svg.innerHTML=`<line x1="10" y1="${t}" x2="390" y2="${t}" stroke="${RED}" stroke-width="2" stroke-dasharray="6 5"/><polygon points="${x1},${y} ${x2},${y} ${cx},${t}" fill="${HL}" fill-opacity=".6" stroke="${INK}" stroke-width="2.5"/><line x1="${cx}" y1="${t}" x2="${cx}" y2="${y}" stroke="${TEAL}" stroke-width="2" stroke-dasharray="4 4"/><line x1="10" y1="${y}" x2="390" y2="${y}" stroke="${INK}" stroke-width="1" stroke-opacity=".3"/>`
+ +lab((x1+x2)/2,y+20,'底 = '+u,INK)+lab(cx+(cx>300?-30:30),(y+t)/2,'高 = '+h,TEAL)+lab(x1-12,y+12,'A',INK)+lab(x2+12,y+12,'B',INK)+dot(0,[cx,t],'C',RED);
+ $('#o5').textContent=`面積 = ${u} × ${h} ÷ 2 = ${u*h/2}`}
+drag(svg,(i,x)=>{cx=x;R()});B.oninput=R;R()})();
+
+// 六、對稱萬花筒
+(()=>{const svg=$('#s6'),N=$('#n6'),M=$('#m6');let S=[],hue=330,cur=null;
+function R(){const n=+N.value,m=M.checked;$('#vn').textContent=n;let s=`<circle cx="150" cy="150" r="146" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+ for(let k=0;k<n;k++)s+=`<line x1="150" y1="150" x2="150" y2="6" stroke="#cfd9de" transform="rotate(${360/n*k} 150 150)"/>`;
+ S.forEach(t=>{const p=t.p.map(q=>q.join(',')).join(' ');for(let k=0;k<n;k++){const r=`rotate(${360/n*k} 150 150)`,a=`points="${p}" fill="none" stroke="hsl(${t.h} 70% 45%)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;s+=`<polyline ${a} transform="${r}"/>`;if(m)s+=`<polyline ${a} transform="${r} translate(300 0) scale(-1 1)"/>`}});
+ svg.innerHTML=s;$('#o6').textContent=n==1&&!m?'沒有任何對稱，試試增加份數！':`每轉 ${+(360/n).toFixed(1)}° 重複一次（${n} 重旋轉對稱）`+(m?`，共 ${n} 條對稱軸`:'，沒有線對稱')}
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);const q=pt(svg,e);cur={p:[[+q.x.toFixed(1),+q.y.toFixed(1)]],h:hue};S.push(cur);R()});
+svg.addEventListener('pointermove',e=>{if(!cur)return;const q=pt(svg,e);cur.p.push([+q.x.toFixed(1),+q.y.toFixed(1)]);R()});
+svg.addEventListener('pointerup',()=>cur=null);
+N.oninput=M.onchange=R;$('#c6').onclick=()=>hue=(hue+47)%360;$('#x6').onclick=()=>{S=[];R()};R()})();
+
+// 七、角度猜猜看
+(()=>{const svg=$('#s7'),G=$('#g7'),o=$('#o7');let T,rot,done,round=0;
+const P=(d,r)=>[200+r*Math.cos(rad(d)),150-r*Math.sin(rad(d))];
+function draw(show){const a=P(rot,120),b=P(rot+T,120),f=P(rot,45),t=P(rot+T,45),l=P(rot+T/2,68);
+ svg.innerHTML=`<line x1="200" y1="150" x2="${a[0]}" y2="${a[1]}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><line x1="200" y1="150" x2="${b[0]}" y2="${b[1]}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`
+ +(show?`<path d="M200 150L${f}A45 45 0 0 0 ${t}Z" fill="${RED}" fill-opacity=".35" stroke="${RED}" stroke-width="1.5"/>`+lab(l[0],l[1],T+'°',RED):lab(l[0],l[1],'?',RED))+`<circle cx="200" cy="150" r="5" fill="${INK}"/>`}
+function nw(){T=5*(2+Math.floor(Math.random()*34));rot=Math.floor(Math.random()*360);done=0;G.value=90;$('#vg').textContent='90°';draw(0);o.textContent='第 '+(++round)+' 題：這個角大約是幾度？'}
+G.oninput=()=>$('#vg').textContent=G.value+'°';
+$('#nx7').onclick=nw;
+$('#ok7').onclick=()=>{if(done)return;done=1;const g=+G.value,d=Math.abs(g-T),p=d<=3?2:d<=8?1:0;if(p)star(p);draw(1);
+ o.textContent=`答案 ${T}°（${T<90?'銳角':T==90?'直角':'鈍角'}），你猜 ${g}°，差 ${d}°。`+(p==2?'神準！+2 ⭐':p?'不錯！+1 ⭐':(g>T?'猜太大了，':'猜太小了，')+'再接再厲！')};
+nw()})();
+</script>
+</body>
+</html>
